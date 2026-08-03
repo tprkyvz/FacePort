@@ -1,4 +1,4 @@
-# portscanner
+# FacePort
 
 Nmap-benzeri bir port tarayıcı + web dashboard. Kendi VM'lerin ve CTF
 ortamların için, tek binary olarak çalışır.

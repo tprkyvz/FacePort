@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portscanner</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h1>portscanner</h1>
+    <div class="sidebar-section-label">history</div>
+    <ul id="history-list" class="history-list"></ul>
+  </aside>
+
+  <main class="main">
+    <form id="scan-form" class="scan-form">
+      <input id="target" name="target" type="text" placeholder="target (ip / hostname)" autocomplete="off" required>
+      <input id="port_spec" name="port_spec" type="text" placeholder="ports (e.g. 1-1000, top100, 22,80,443)" autocomplete="off" required value="top100">
+      <select id="scan_type" name="scan_type">
+        <option value="connect">TCP connect</option>
+        <option value="syn" disabled>TCP SYN (needs setcap — see README)</option>
+        <option value="udp" disabled>UDP (needs setcap — see README)</option>
+      </select>
+      <button type="submit" id="scan-submit">scan</button>
+    </form>
+    <div id="scan-status" class="scan-status"></div>
+
+    <table class="results">
+      <thead>
+        <tr><th>port</th><th>proto</th><th>state</th><th>service</th><th>banner</th><th>ms</th></tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
